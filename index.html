@@ -362,12 +362,45 @@
       background: rgba(20, 20, 23, 0.6);
       padding: 12px 16px;
       border-radius: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       font-size: 12px;
       color: #9ca3af;
       flex-wrap: wrap;
       gap: 14px;
       border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Плашка активных правил автослотов */
+    .active-rules-bar {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(145, 70, 255, 0.12);
+      border: 1px solid rgba(145, 70, 255, 0.35);
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 12px;
+      color: #e9d5ff;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .active-rules-bar.visible {
+      display: flex;
+    }
+    .rules-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .rule-pill {
+      background: rgba(18, 18, 20, 0.75);
+      border: 1px solid rgba(145, 70, 255, 0.4);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      color: #00e6cb;
     }
 
     .checkbox-label {
@@ -436,7 +469,7 @@
 
     .spin-num-input {
       flex: initial !important;
-      width: 64px;
+      width: 82px;
       padding: 6px 8px !important;
       font-size: 13px !important;
       font-weight: 700;
@@ -1298,6 +1331,12 @@
           </div>
         </div>
 
+        <!-- Индикатор активных правил автослотов -->
+        <div class="active-rules-bar" id="activeRulesBar">
+          <div class="rules-pills" id="activeRulesPills"></div>
+          <button class="btn-sort" onclick="switchTab('settings')">Изменить правила</button>
+        </div>
+
         <div class="input-group">
           <input type="text" id="nameInput" placeholder="Название лота (фильм, игра, челлендж)">
           <input type="number" id="amountInput" placeholder="Сумма" min="1">
@@ -1352,7 +1391,7 @@
               <span title="Время вращения колеса (сек)">Время вращения (с):</span>
               <div style="display:flex; gap:6px; align-items:center;">
                 <input type="range" id="wheelSpinDurationInput" min="1" max="120" value="7" oninput="changeSpinDuration(this.value)" style="width: 75px;">
-                <input type="number" id="wheelSpinDurationNumber" class="spin-num-input" min="1" max="600" value="7" oninput="changeSpinDuration(this.value)" title="Ввести время вручную (сек)">
+                <input type="number" id="wheelSpinDurationNumber" class="spin-num-input" style="width:64px;" min="1" max="600" value="7" oninput="changeSpinDuration(this.value)" title="Ввести время вручную (сек)">
               </div>
             </div>
 
@@ -1432,6 +1471,47 @@
     <div id="tabSettings">
       <div class="settings-panel">
 
+        <h4 class="settings-section-title">Правила слотов и автослоты (0 = выключено)</h4>
+
+        <div class="settings-row">
+          <div class="settings-label">
+            <span>Фиксированная цена слота (Автослоты)</span>
+            <small>Донат 500 при цене 100 сам разобьется на 5 слотов по 100</small>
+          </div>
+          <input type="number" id="ruleFixedPriceInput" class="spin-num-input" min="0" value="0" oninput="saveSlotRules()">
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-label">
+            <span>Минимальная цена слота</span>
+            <small>Ставки ниже этой суммы не будут приниматься</small>
+          </div>
+          <input type="number" id="ruleMinPriceInput" class="spin-num-input" min="0" value="0" oninput="saveSlotRules()">
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-label">
+            <span>Максимальная сумма одного слота</span>
+            <small>Ограничивает потолок ставки и пополнения для одного слота</small>
+          </div>
+          <input type="number" id="ruleMaxPriceInput" class="spin-num-input" min="0" value="0" oninput="saveSlotRules()">
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-label">
+            <span>Максимальное количество слотов в ауке</span>
+            <small>Жесткий лимит на число слотов в списке</small>
+          </div>
+          <input type="number" id="ruleMaxSlotsInput" class="spin-num-input" min="0" value="0" oninput="saveSlotRules()">
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-label">
+            <span>Сбросить все правила слотов</span>
+          </div>
+          <button class="btn-sort" style="color: #eb0400; border-color: rgba(235,4,0,0.3);" onclick="resetSlotRules()">Сбросить лимиты</button>
+        </div>
+
         <h4 class="settings-section-title">Интеграция DonateX (WebSocket)</h4>
 
         <div class="settings-row">
@@ -1481,7 +1561,7 @@
           </div>
           <div style="display:flex; gap:8px; align-items:center;">
             <input type="range" id="spinDurationInput" min="1" max="120" value="7" oninput="changeSpinDuration(this.value)">
-            <input type="number" id="spinDurationNumber" class="spin-num-input" min="1" max="600" value="7" oninput="changeSpinDuration(this.value)" title="Ввести время вручную (сек)">
+            <input type="number" id="spinDurationNumber" class="spin-num-input" style="width:64px;" min="1" max="600" value="7" oninput="changeSpinDuration(this.value)" title="Ввести время вручную (сек)">
           </div>
         </div>
 
@@ -1620,6 +1700,10 @@
     const STORAGE_KEY_DX_TOKEN = "pointauc_clone_dx_token";
     const STORAGE_KEY_DX_WS_URL = "pointauc_clone_dx_ws_url";
     const STORAGE_KEY_DX_AUTO_ACCEPT = "pointauc_clone_dx_auto_accept";
+    const STORAGE_KEY_RULE_FIXED = "pointauc_clone_rule_fixed_price";
+    const STORAGE_KEY_RULE_MIN = "pointauc_clone_rule_min_price";
+    const STORAGE_KEY_RULE_MAX = "pointauc_clone_rule_max_price";
+    const STORAGE_KEY_RULE_MAX_SLOTS = "pointauc_clone_rule_max_slots";
 
     let currentMode = localStorage.getItem(STORAGE_KEY_MODE) || 'classic';
     let currentTab = localStorage.getItem(STORAGE_KEY_TAB) || 'bidding';
@@ -1642,6 +1726,12 @@
 
     let autoRecordWinner = localStorage.getItem(STORAGE_KEY_AUTO_RECORD_WINNER) !== 'false';
 
+    // Правила слотов и автослоты
+    let ruleFixedPrice = parseInt(localStorage.getItem(STORAGE_KEY_RULE_FIXED)) || 0;
+    let ruleMinPrice = parseInt(localStorage.getItem(STORAGE_KEY_RULE_MIN)) || 0;
+    let ruleMaxPrice = parseInt(localStorage.getItem(STORAGE_KEY_RULE_MAX)) || 0;
+    let ruleMaxSlots = parseInt(localStorage.getItem(STORAGE_KEY_RULE_MAX_SLOTS)) || 0;
+
     // Настройки DonateX
     let dxToken = localStorage.getItem(STORAGE_KEY_DX_TOKEN) || '';
     let dxWsUrl = localStorage.getItem(STORAGE_KEY_DX_WS_URL) || 'wss://donatex.gg/api/public-donations-hub';
@@ -1663,6 +1753,183 @@
 
     let historyStack = [];
     let toastTimeout;
+
+    // --- ПРАВИЛА СЛОТОВ И АВТОСЛОТЫ ---
+    function saveSlotRules() {
+      ruleFixedPrice = Math.max(0, parseInt(document.getElementById("ruleFixedPriceInput").value) || 0);
+      ruleMinPrice = Math.max(0, parseInt(document.getElementById("ruleMinPriceInput").value) || 0);
+      ruleMaxPrice = Math.max(0, parseInt(document.getElementById("ruleMaxPriceInput").value) || 0);
+      ruleMaxSlots = Math.max(0, parseInt(document.getElementById("ruleMaxSlotsInput").value) || 0);
+
+      localStorage.setItem(STORAGE_KEY_RULE_FIXED, ruleFixedPrice);
+      localStorage.setItem(STORAGE_KEY_RULE_MIN, ruleMinPrice);
+      localStorage.setItem(STORAGE_KEY_RULE_MAX, ruleMaxPrice);
+      localStorage.setItem(STORAGE_KEY_RULE_MAX_SLOTS, ruleMaxSlots);
+
+      updateActiveRulesUI();
+    }
+
+    function resetSlotRules() {
+      ruleFixedPrice = 0;
+      ruleMinPrice = 0;
+      ruleMaxPrice = 0;
+      ruleMaxSlots = 0;
+      document.getElementById("ruleFixedPriceInput").value = 0;
+      document.getElementById("ruleMinPriceInput").value = 0;
+      document.getElementById("ruleMaxPriceInput").value = 0;
+      document.getElementById("ruleMaxSlotsInput").value = 0;
+      saveSlotRules();
+      showToast("Все правила и лимиты слотов сброшены");
+    }
+
+    function updateActiveRulesUI() {
+      const bar = document.getElementById("activeRulesBar");
+      const pills = document.getElementById("activeRulesPills");
+      if (!bar || !pills) return;
+
+      const list = [];
+      if (ruleFixedPrice > 0) list.push(`<span class="rule-pill">⚡ Автослот: ${ruleFixedPrice}</span>`);
+      if (ruleMinPrice > 0) list.push(`<span class="rule-pill">Мин: ${ruleMinPrice}</span>`);
+      if (ruleMaxPrice > 0) list.push(`<span class="rule-pill">Макс слот: ${ruleMaxPrice}</span>`);
+      if (ruleMaxSlots > 0) list.push(`<span class="rule-pill">Слотов: ${items.length} / ${ruleMaxSlots}</span>`);
+
+      if (list.length > 0) {
+        pills.innerHTML = `<span style="font-weight:700;">⚙️ Правила:</span>` + list.join('');
+        bar.classList.add("visible");
+      } else {
+        pills.innerHTML = "";
+        bar.classList.remove("visible");
+      }
+    }
+
+    // Единая функция добавления/разбивки слотов с проверкой всех правил
+    function processNewEntry(name, amount, qty = 1, allowConfirmMerge = true) {
+      if (!name || isNaN(amount) || amount <= 0 || qty < 1) return false;
+
+      // 1. Проверка минимальной цены слота
+      if (ruleMinPrice > 0 && amount < ruleMinPrice) {
+        showToast(`⚠️ Ставка ниже минимума (${ruleMinPrice})`);
+        return false;
+      }
+
+      // 2. Режим фиксированной цены слота (Автослоты)
+      if (ruleFixedPrice > 0) {
+        if (amount < ruleFixedPrice) {
+          showToast(`⚠️ Цена одного слота строго ${ruleFixedPrice}`);
+          return false;
+        }
+        let slotsToCreate = Math.floor(amount / ruleFixedPrice) * qty;
+        if (slotsToCreate < 1) return false;
+
+        if (ruleMaxSlots > 0) {
+          const freeSlots = ruleMaxSlots - items.length;
+          if (freeSlots <= 0) {
+            showToast(`⚠️ Лимит слотов (${ruleMaxSlots}) исчерпан!`);
+            return false;
+          }
+          if (slotsToCreate > freeSlots) {
+            slotsToCreate = freeSlots;
+          }
+        }
+
+        pushToHistory();
+        for (let i = 0; i < slotsToCreate; i++) {
+          items.push({
+            id: Date.now() + Math.floor(Math.random() * 100000) + i,
+            name,
+            amount: ruleFixedPrice,
+            eliminated: false
+          });
+        }
+
+        saveItems();
+        renderList();
+        if (currentTab === 'wheel' || document.body.classList.contains('afk-mode')) {
+          renderWheelSidebar();
+          drawWheel(currentAngleOffset);
+        }
+        showToast(`⚡ Автослоты: добавлено ${slotsToCreate} шт. по ${ruleFixedPrice}`);
+        return true;
+      }
+
+      // 3. Проверка максимальной суммы одного слота
+      if (ruleMaxPrice > 0 && amount > ruleMaxPrice) {
+        showToast(`⚠️ Превышена макс. сумма слота (${ruleMaxPrice})`);
+        return false;
+      }
+
+      // 4. Обычное добавление (раздельные слоты или слияние)
+      const normName = name.toLowerCase();
+
+      if (qty > 1 || forceSeparateEnabled) {
+        let countToAdd = qty;
+        if (ruleMaxSlots > 0) {
+          const freeSlots = ruleMaxSlots - items.length;
+          if (freeSlots <= 0) {
+            showToast(`⚠️ Лимит слотов (${ruleMaxSlots}) исчерпан!`);
+            return false;
+          }
+          if (countToAdd > freeSlots) countToAdd = freeSlots;
+        }
+
+        pushToHistory();
+        for (let i = 0; i < countToAdd; i++) {
+          items.push({
+            id: Date.now() + Math.floor(Math.random() * 100000) + i,
+            name,
+            amount,
+            eliminated: false
+          });
+        }
+      } else {
+        let matchedItem = null;
+
+        if (smartMergeEnabled) {
+          matchedItem = items.find(i => {
+            const iname = i.name.toLowerCase();
+            return iname === normName || iname.includes(normName) || normName.includes(iname);
+          });
+
+          if (allowConfirmMerge && matchedItem && matchedItem.name.toLowerCase() !== normName) {
+            const mergeConfirmed = confirm(`Найден похожий лот: "${matchedItem.name}".\nОбъединить новую ставку (+${amount}) с ним?`);
+            if (!mergeConfirmed) matchedItem = null;
+          }
+        } else {
+          matchedItem = items.find(i => i.name.toLowerCase() === normName);
+        }
+
+        if (matchedItem) {
+          if (ruleMaxPrice > 0 && (matchedItem.amount + amount) > ruleMaxPrice) {
+            showToast(`⚠️ Слот "${matchedItem.name}" упрется в лимит ${ruleMaxPrice}!`);
+            return false;
+          }
+          pushToHistory();
+          matchedItem.amount += amount;
+          matchedItem.eliminated = false;
+        } else {
+          if (ruleMaxSlots > 0 && items.length >= ruleMaxSlots) {
+            showToast(`⚠️ Лимит слотов (${ruleMaxSlots}) исчерпан!`);
+            return false;
+          }
+          pushToHistory();
+          items.push({
+            id: Date.now() + Math.floor(Math.random() * 100000),
+            name,
+            amount,
+            eliminated: false
+          });
+        }
+      }
+
+      saveItems();
+      renderList();
+      if (currentTab === 'wheel' || document.body.classList.contains('afk-mode')) {
+        renderWheelSidebar();
+        drawWheel(currentAngleOffset);
+      }
+      showToast(`Лот "${name}" добавлен`);
+      return true;
+    }
 
     // --- ЛОГИКА DONATEX (WebSocket + Inbox) ---
     function saveDxSettings() {
@@ -1723,7 +1990,6 @@
       dxSocket.onopen = () => {
         setDxStatus('connected', 'Подключено к DonateX');
         showToast("DonateX успешно подключен!");
-        // Отправляем стандартный SignalR handshake на случай, если хаб работает на SignalR
         try {
           dxSocket.send(JSON.stringify({ protocol: "json", version: 1 }) + "\x1e");
         } catch (e) {}
@@ -1747,12 +2013,10 @@
 
     function parseDonateXMessage(rawData) {
       if (typeof rawData !== 'string') return;
-      // Разбиваем по разделителю SignalR (\x1e), если пришло несколько фреймов
       const chunks = rawData.split('\x1e').filter(c => c.trim().length > 0);
 
       chunks.forEach(chunk => {
         let str = chunk.trim();
-        // Поддержка Socket.IO формата (42["event", {...}])
         if (str.startsWith('42[')) {
           str = str.slice(2);
         }
@@ -1777,9 +2041,7 @@
           const message = String(payload.message ?? payload.text ?? payload.comment ?? '').trim();
 
           handleIncomingDonation({ username, amount, message });
-        } catch (e) {
-          // Игнорируем системные пинги и пустые handshake-ответы
-        }
+        } catch (e) {}
       });
     }
 
@@ -1792,8 +2054,12 @@
       };
 
       if (dxAutoAccept) {
-        addLotFromDonation(donation);
-        showToast(`💸 Автоприем: ${donation.message || donation.username} (+${donation.amount})`);
+        const accepted = addLotFromDonation(donation);
+        if (!accepted) {
+          // Если не прошло по правилам — сохраняем в Inbox, чтобы донат не потерялся
+          incomingDonations.unshift(donation);
+          renderInbox();
+        }
       } else {
         incomingDonations.unshift(donation);
         renderInbox();
@@ -1805,48 +2071,17 @@
       const lotName = (donation.message && donation.message.trim().length > 0)
         ? donation.message.trim()
         : donation.username;
-      const amount = Number(donation.amount);
-      if (!lotName || isNaN(amount) || amount <= 0) return;
-
-      pushToHistory();
-      const normName = lotName.toLowerCase();
-
-      if (forceSeparateEnabled) {
-        items.push({ id: Date.now() + Math.floor(Math.random() * 10000), name: lotName, amount, eliminated: false });
-      } else {
-        let matchedItem = null;
-        if (smartMergeEnabled) {
-          matchedItem = items.find(i => {
-            const iname = i.name.toLowerCase();
-            return iname === normName || iname.includes(normName) || normName.includes(iname);
-          });
-        } else {
-          matchedItem = items.find(i => i.name.toLowerCase() === normName);
-        }
-
-        if (matchedItem) {
-          matchedItem.amount += amount;
-          matchedItem.eliminated = false;
-        } else {
-          items.push({ id: Date.now() + Math.floor(Math.random() * 10000), name: lotName, amount, eliminated: false });
-        }
-      }
-
-      saveItems();
-      renderList();
-      if (currentTab === 'wheel' || document.body.classList.contains('afk-mode')) {
-        renderWheelSidebar();
-        drawWheel(currentAngleOffset);
-      }
+      return processNewEntry(lotName, Number(donation.amount), 1, false);
     }
 
     function acceptDonation(id) {
       const target = incomingDonations.find(d => d.id === id);
       if (!target) return;
-      addLotFromDonation(target);
-      incomingDonations = incomingDonations.filter(d => d.id !== id);
-      renderInbox();
-      showToast(`Лот "${target.message || target.username}" добавлен в аукцион`);
+      const ok = addLotFromDonation(target);
+      if (ok) {
+        incomingDonations = incomingDonations.filter(d => d.id !== id);
+        renderInbox();
+      }
     }
 
     function dismissDonation(id) {
@@ -2031,6 +2266,7 @@
       if (el1) el1.textContent = formatted;
       if (el2) el2.textContent = formatted;
       if (el3) el3.textContent = formatted;
+      updateActiveRulesUI();
     }
 
     function saveWinnersStats() {
@@ -2784,19 +3020,28 @@
 
     function quickAddById(id, delta) {
       if (isSpinning) return;
-      pushToHistory();
       const item = items.find(i => i.id === id);
-      if (item) {
-        item.amount += delta;
-        item.eliminated = false;
-        saveItems();
-        renderList();
-        if (currentTab === 'wheel' || document.body.classList.contains('afk-mode')) {
-          renderWheelSidebar();
-          drawWheel(currentAngleOffset);
-        }
-        showToast(`Добавлено +${delta}`);
+      if (!item) return;
+
+      if (ruleFixedPrice > 0) {
+        showToast(`⚠️ Включен режим фикс. цены (${ruleFixedPrice}) — добавляйте новые слоты`);
+        return;
       }
+      if (ruleMaxPrice > 0 && (item.amount + delta) > ruleMaxPrice) {
+        showToast(`⚠️ Макс. сумма одного слота: ${ruleMaxPrice}`);
+        return;
+      }
+
+      pushToHistory();
+      item.amount += delta;
+      item.eliminated = false;
+      saveItems();
+      renderList();
+      if (currentTab === 'wheel' || document.body.classList.contains('afk-mode')) {
+        renderWheelSidebar();
+        drawWheel(currentAngleOffset);
+      }
+      showToast(`Добавлено +${delta}`);
     }
 
     function addItem() {
@@ -2804,50 +3049,12 @@
       const amount = parseFloat(document.getElementById("amountInput").value);
       const qty = parseInt(document.getElementById("qtyInput").value) || 1;
 
-      if (!name || isNaN(amount) || amount <= 0 || qty < 1) return;
-
-      pushToHistory();
-      const normName = name.toLowerCase();
-
-      if (qty > 1 || forceSeparateEnabled) {
-          for (let i = 0; i < qty; i++) {
-              items.push({ id: Date.now() + Math.floor(Math.random()*10000) + i, name, amount, eliminated: false });
-          }
-      } else {
-          let matchedItem = null;
-
-          if (smartMergeEnabled) {
-            matchedItem = items.find(i => {
-              const iname = i.name.toLowerCase();
-              return iname === normName || iname.includes(normName) || normName.includes(iname);
-            });
-
-            if (matchedItem && matchedItem.name.toLowerCase() !== normName) {
-              const mergeConfirmed = confirm(`Найден похожий лот: "${matchedItem.name}".\nОбъединить новую ставку (+${amount}) с ним?`);
-              if (!mergeConfirmed) matchedItem = null;
-            }
-          } else {
-            matchedItem = items.find(i => i.name.toLowerCase() === normName);
-          }
-
-          if (matchedItem) {
-            matchedItem.amount += amount;
-            matchedItem.eliminated = false;
-          } else {
-            items.push({ id: Date.now() + Math.floor(Math.random()*10000), name, amount, eliminated: false });
-          }
+      const ok = processNewEntry(name, amount, qty, true);
+      if (ok) {
+        document.getElementById("nameInput").value = "";
+        document.getElementById("amountInput").value = "";
+        document.getElementById("qtyInput").value = "1";
       }
-
-      document.getElementById("nameInput").value = "";
-      document.getElementById("amountInput").value = "";
-      document.getElementById("qtyInput").value = "1";
-      saveItems();
-      renderList();
-      if (currentTab === 'wheel' || document.body.classList.contains('afk-mode')) {
-        renderWheelSidebar();
-        drawWheel(currentAngleOffset);
-      }
-      showToast(`Лот "${name}" добавлен`);
     }
 
     function removeItemById(id) {
@@ -3293,6 +3500,12 @@
     document.getElementById("pointerColorInput").value = pointerColor;
     document.getElementById("borderWidthInput").value = sectorBorderWidth;
     document.getElementById("hubSizeInput").value = hubSize;
+
+    // Инициализация правил слотов
+    document.getElementById("ruleFixedPriceInput").value = ruleFixedPrice;
+    document.getElementById("ruleMinPriceInput").value = ruleMinPrice;
+    document.getElementById("ruleMaxPriceInput").value = ruleMaxPrice;
+    document.getElementById("ruleMaxSlotsInput").value = ruleMaxSlots;
 
     // Инициализация полей DonateX
     document.getElementById("dxTokenInput").value = dxToken;
