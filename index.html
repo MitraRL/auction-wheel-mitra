@@ -3,18 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <title>БЛЯДСКИЙ АУК</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 24px;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: #121214;
+      padding: 28px;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top center, #181820 0%, #0b0b0e 100%);
       color: #efeff1;
       display: flex;
       flex-direction: column;
       align-items: center;
       min-height: 100vh;
+    }
+
+    /* Кастомный тонкий скроллбар */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.1);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(145, 70, 255, 0.5);
     }
 
     .header-bar {
@@ -23,49 +41,52 @@
       align-items: center;
       width: 100%;
       max-width: 1080px;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
       gap: 16px;
     }
 
     .main-title {
       margin: 0;
-      font-size: 34px;
+      font-size: 38px;
       font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 2px;
+      letter-spacing: 3px;
       color: #fff;
-      text-shadow: 0 0 15px rgba(145, 70, 255, 0.7), 0 0 30px rgba(0, 230, 203, 0.4);
+      text-shadow: 0 0 20px rgba(145, 70, 255, 0.6), 0 0 40px rgba(0, 230, 203, 0.3);
       text-align: center;
     }
 
     .tab-navigation {
       display: flex;
-      background: #1e1e24;
-      border: 1px solid #2d2d38;
-      border-radius: 10px;
-      padding: 4px;
+      background: rgba(30, 30, 36, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 5px;
       gap: 6px;
       flex-wrap: wrap;
       justify-content: center;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
     }
 
     .tab-btn {
       background: transparent;
       border: none;
-      color: #adadb8;
-      padding: 8px 20px;
+      color: #9ca3af;
+      padding: 9px 22px;
       font-size: 13px;
       font-weight: 700;
       border-radius: 8px;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .tab-btn.active {
       background: #9146ff;
       color: #fff;
+      box-shadow: 0 0 15px rgba(145, 70, 255, 0.4);
     }
     .tab-btn:hover:not(.active) {
-      background: #2a2a35;
+      background: rgba(255, 255, 255, 0.05);
       color: #efeff1;
     }
 
@@ -75,55 +96,66 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .timer-panel {
-      background: #1e1e24;
-      padding: 16px 24px;
-      border-radius: 12px;
-      border: 1px solid #2d2d38;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      background: rgba(30, 30, 36, 0.75);
+      backdrop-filter: blur(12px);
+      padding: 20px 28px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       width: 100%;
       max-width: 520px;
     }
 
     .timer-display {
-      font-size: 56px;
+      font-size: 60px;
       font-weight: 900;
-      letter-spacing: 3px;
+      letter-spacing: 4px;
       color: #00e6cb;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 15px rgba(0, 230, 203, 0.4);
     }
     .timer-display.ended {
       color: #ff4444;
+      text-shadow: 0 0 15px rgba(255, 68, 68, 0.5);
       animation: pulse 1s infinite alternate;
     }
     @keyframes pulse {
-      from { opacity: 1; }
-      to { opacity: 0.4; }
+      from { opacity: 1; transform: scale(1); }
+      to { opacity: 0.5; transform: scale(1.02); }
     }
 
     .timer-input-row {
       display: flex;
       gap: 8px;
       width: 100%;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .timer-input-row input {
       flex: 1;
-      background: #121214;
-      border: 1px solid #3f3f46;
+      background: rgba(18, 18, 20, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       color: #fff;
-      padding: 8px;
-      border-radius: 6px;
+      padding: 10px;
+      border-radius: 8px;
       font-size: 14px;
       text-align: center;
       outline: none;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.2s;
     }
     .timer-input-row input:focus { border-color: #9146ff; }
 
@@ -135,18 +167,19 @@
     }
     .btn {
       flex: 1;
-      padding: 10px;
+      padding: 11px;
       border: none;
-      border-radius: 6px;
-      font-weight: bold;
+      border-radius: 8px;
+      font-weight: 700;
       cursor: pointer;
       font-size: 13px;
-      transition: background 0.2s;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.2s;
     }
-    .btn-primary { background: #9146ff; color: #fff; }
-    .btn-primary:hover { background: #772ce8; }
-    .btn-secondary { background: #2a2a35; color: #efeff1; }
-    .btn-secondary:hover { background: #383846; }
+    .btn-primary { background: #9146ff; color: #fff; box-shadow: 0 4px 15px rgba(145, 70, 255, 0.3); }
+    .btn-primary:hover { background: #772ce8; transform: translateY(-1px); }
+    .btn-secondary { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); color: #efeff1; }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.15); }
 
     #tabBidding {
       width: 100%;
@@ -157,39 +190,142 @@
       gap: 20px;
     }
 
+    /* Панель входящих донатов (DonateX Inbox) */
+    .inbox-panel {
+      width: 100%;
+      background: rgba(30, 30, 36, 0.75);
+      backdrop-filter: blur(12px);
+      padding: 16px 22px;
+      border-radius: 16px;
+      border: 1px solid rgba(145, 70, 255, 0.25);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .inbox-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .inbox-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #efeff1;
+    }
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ef4444;
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.7);
+      display: inline-block;
+    }
+    .status-dot.connecting {
+      background: #f59e0b;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.7);
+    }
+    .status-dot.connected {
+      background: #10b981;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.8);
+    }
+    .inbox-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .inbox-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(20, 20, 23, 0.7);
+      padding: 10px 14px;
+      border-radius: 10px;
+      border-left: 4px solid #00e6cb;
+      gap: 12px;
+      animation: slideDown 0.25s ease-out;
+    }
+    .inbox-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      overflow: hidden;
+    }
+    .inbox-meta {
+      font-size: 12px;
+      color: #9ca3af;
+    }
+    .inbox-meta strong {
+      color: #00e6cb;
+      font-size: 13px;
+    }
+    .inbox-msg {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      word-break: break-word;
+    }
+    .btn-accept-donate {
+      background: rgba(0, 230, 203, 0.14);
+      border: 1px solid rgba(0, 230, 203, 0.45);
+      color: #00e6cb;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .btn-accept-donate:hover {
+      background: #00e6cb;
+      color: #0b0b0e;
+    }
+
     .bidding-controls {
       width: 100%;
-      background: #1e1e24;
-      padding: 20px;
-      border-radius: 12px;
-      border: 1px solid #2d2d38;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      background: rgba(30, 30, 36, 0.75);
+      backdrop-filter: blur(12px);
+      padding: 24px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
     }
 
     .panel-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
     }
 
     .mode-switch {
       display: flex;
-      background: #121214;
-      border-radius: 8px;
+      background: rgba(18, 18, 20, 0.8);
+      border-radius: 10px;
       padding: 4px;
-      border: 1px solid #2d2d38;
+      border: 1px solid rgba(255, 255, 255, 0.07);
     }
     .mode-btn {
       background: transparent;
       border: none;
-      color: #adadb8;
-      padding: 6px 16px;
+      color: #9ca3af;
+      padding: 7px 18px;
       font-size: 12px;
-      font-weight: bold;
-      border-radius: 6px;
+      font-weight: 700;
+      border-radius: 7px;
       cursor: pointer;
       transition: all 0.2s;
       text-transform: uppercase;
@@ -201,17 +337,17 @@
     }
 
     .total-bank-badge {
-      background: rgba(0, 230, 203, 0.1);
-      border: 1px solid rgba(0, 230, 203, 0.4);
-      padding: 7px 16px;
-      border-radius: 8px;
+      background: rgba(0, 230, 203, 0.08);
+      border: 1px solid rgba(0, 230, 203, 0.3);
+      padding: 8px 18px;
+      border-radius: 10px;
       font-size: 14px;
       font-weight: 800;
       color: #efeff1;
       display: flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 0 12px rgba(0, 230, 203, 0.15);
+      box-shadow: 0 0 15px rgba(0, 230, 203, 0.1);
     }
     .total-bank-badge strong {
       color: #00e6cb;
@@ -223,21 +359,21 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #141417;
-      padding: 10px 14px;
-      border-radius: 8px;
-      margin-bottom: 16px;
+      background: rgba(20, 20, 23, 0.6);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 18px;
       font-size: 12px;
-      color: #adadb8;
+      color: #9ca3af;
       flex-wrap: wrap;
-      gap: 12px;
-      border: 1px solid #252530;
+      gap: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
     }
 
     .checkbox-label {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       cursor: pointer;
       user-select: none;
     }
@@ -248,17 +384,18 @@
       align-items: center;
       gap: 6px;
       font-size: 12px;
-      color: #adadb8;
+      color: #9ca3af;
     }
     .btn-sort {
-      background: #202028;
-      border: 1px solid #333342;
-      color: #adadb8;
-      padding: 5px 10px;
-      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #9ca3af;
+      padding: 6px 12px;
+      border-radius: 6px;
       font-size: 11px;
       cursor: pointer;
-      font-weight: bold;
+      font-weight: 700;
+      transition: all 0.2s;
     }
     .btn-sort.active {
       background: #9146ff;
@@ -269,42 +406,46 @@
     .input-group {
       display: flex;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
-    input[type="text"] {
+    input[type="text"], input[type="password"] {
       flex: 2;
-      background: #121214;
-      border: 1px solid #3f3f46;
+      background: rgba(18, 18, 20, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       color: #fff;
-      padding: 12px 14px;
-      border-radius: 6px;
+      padding: 13px 16px;
+      border-radius: 10px;
       font-size: 14px;
       outline: none;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.2s;
     }
     input[type="number"] {
       flex: 1;
-      background: #121214;
-      border: 1px solid #3f3f46;
+      background: rgba(18, 18, 20, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       color: #fff;
-      padding: 12px 14px;
-      border-radius: 6px;
+      padding: 13px 16px;
+      border-radius: 10px;
       font-size: 14px;
       outline: none;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.2s;
     }
-    input:focus { border-color: #9146ff; }
+    input:focus { border-color: #9146ff; box-shadow: 0 0 10px rgba(145, 70, 255, 0.2); }
 
-    /* Компактное поле ввода секунд вращения */
     .spin-num-input {
       flex: initial !important;
-      width: 58px;
-      padding: 5px 6px !important;
+      width: 64px;
+      padding: 6px 8px !important;
       font-size: 13px !important;
       font-weight: 700;
       text-align: center;
-      background: #121214;
-      border: 1px solid #383846;
+      background: rgba(18, 18, 20, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       color: #00e6cb !important;
-      border-radius: 6px;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
     }
 
     .items-table {
@@ -319,18 +460,30 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #141417;
-      padding: 12px 16px;
-      border-radius: 8px;
+      background: rgba(20, 20, 23, 0.6);
+      padding: 14px 18px;
+      border-radius: 10px;
       border-left: 5px solid #9146ff;
-      transition: transform 0.1s;
+      border-top: 1px solid rgba(255,255,255,0.03);
+      border-right: 1px solid rgba(255,255,255,0.03);
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      animation: slideDown 0.25s ease-out;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    .item-card:hover { background: #18181c; }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .item-card:hover { 
+      background: rgba(25, 25, 32, 0.85); 
+      transform: translateX(2px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
     .item-info {
       display: flex;
       flex-direction: column;
       gap: 4px;
-      max-width: 450px;
+      max-width: 430px;
     }
     .item-title {
       font-weight: 700;
@@ -341,7 +494,7 @@
     }
     .item-meta {
       font-size: 13px;
-      color: #adadb8;
+      color: #9ca3af;
     }
     .item-meta strong {
       color: #00e6cb;
@@ -353,17 +506,18 @@
       gap: 6px;
     }
     .btn-quick {
-      background: #26262f;
-      border: 1px solid #383846;
-      color: #adadb8;
-      border-radius: 4px;
-      padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #9ca3af;
+      border-radius: 6px;
+      padding: 7px 11px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      transition: all 0.2s;
     }
     .btn-quick:hover {
-      background: #343440;
+      background: rgba(145, 70, 255, 0.2);
       color: #fff;
       border-color: #9146ff;
     }
@@ -375,26 +529,31 @@
       cursor: pointer;
       padding: 0 6px;
       line-height: 1;
+      opacity: 0.7;
+      transition: opacity 0.2s, transform 0.2s;
     }
+    .btn-del:hover { opacity: 1; transform: scale(1.1); }
 
     .btn-goto-wheel {
       width: 100%;
       background: #00e6cb;
-      color: #000;
+      color: #0b0b0e;
       border: none;
       padding: 16px;
-      font-size: 18px;
-      font-weight: 900;
-      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 950;
+      border-radius: 10px;
       cursor: pointer;
       text-transform: uppercase;
       letter-spacing: 1px;
       transition: all 0.2s;
-      margin-top: 10px;
+      margin-top: 14px;
+      box-shadow: 0 4px 20px rgba(0, 230, 203, 0.3);
     }
     .btn-goto-wheel:hover {
       background: #00ffd8;
-      transform: scale(1.01);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 25px rgba(0, 230, 203, 0.4);
     }
 
     #tabWheel {
@@ -436,16 +595,16 @@
       border-right: 18px solid transparent;
       border-top: 34px solid #ff3344;
       z-index: 10;
-      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.6));
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.7));
       transition: border-top-color 0.2s;
     }
     canvas {
       border-radius: 50%;
-      box-shadow: 0 0 35px rgba(0,0,0,0.8);
+      box-shadow: 0 0 40px rgba(0,0,0,0.9), inset 0 0 20px rgba(255,255,255,0.05);
       transition: box-shadow 0.3s;
     }
     canvas.neon-glow {
-      box-shadow: 0 0 45px rgba(145, 70, 255, 0.4), 0 0 20px rgba(0, 230, 203, 0.3);
+      box-shadow: 0 0 50px rgba(145, 70, 255, 0.5), 0 0 25px rgba(0, 230, 203, 0.4);
     }
 
     .wheel-center-hub {
@@ -478,79 +637,82 @@
 
     .btn-spin {
       background: #00e6cb;
-      color: #000;
+      color: #0b0b0e;
       border: none;
       padding: 16px 56px;
-      font-size: 20px;
-      font-weight: 900;
-      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 950;
+      border-radius: 10px;
       cursor: pointer;
       text-transform: uppercase;
       letter-spacing: 1px;
       transition: transform 0.1s, background 0.2s;
+      box-shadow: 0 4px 20px rgba(0, 230, 203, 0.35);
     }
     .btn-spin:hover:not(:disabled) {
-      transform: scale(1.03);
+      transform: scale(1.02);
       background: #00ffd8;
     }
     .btn-spin:disabled {
-      background: #444;
-      color: #777;
+      background: #27272a;
+      color: #52525b;
       cursor: not-allowed;
+      box-shadow: none;
     }
 
     .winner-banner {
-      margin-top: 16px;
+      margin-top: 18px;
       font-size: 22px;
       font-weight: 900;
       color: #00e6cb;
       min-height: 36px;
       text-align: center;
-      text-shadow: 0 0 12px rgba(0, 230, 203, 0.6);
+      text-shadow: 0 0 15px rgba(0, 230, 203, 0.5);
     }
     .winner-banner.eliminated {
       color: #ff4444;
-      text-shadow: 0 0 12px rgba(255, 68, 68, 0.6);
+      text-shadow: 0 0 15px rgba(255, 68, 68, 0.5);
     }
 
     .wheel-sidebar {
-      background: #1e1e24;
-      border: 1px solid #2d2d38;
-      border-radius: 12px;
-      padding: 16px;
+      background: rgba(30, 30, 36, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      padding: 20px;
       width: 340px;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
     }
 
     .sidebar-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid #2d2d38;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     }
     .sidebar-header h3 {
       margin: 0;
-      font-size: 15px;
+      font-size: 14px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      color: #adadb8;
+      color: #9ca3af;
     }
 
     .sidebar-bank-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #141417;
-      padding: 8px 12px;
-      border-radius: 6px;
-      margin-bottom: 10px;
+      background: rgba(20, 20, 23, 0.6);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 12px;
       font-size: 13px;
-      color: #adadb8;
-      border: 1px solid #252530;
+      color: #9ca3af;
+      border: 1px solid rgba(255, 255, 255, 0.04);
     }
     .sidebar-bank-row strong {
       color: #00e6cb;
@@ -562,7 +724,7 @@
       align-items: center;
       gap: 6px;
       font-size: 12px;
-      color: #adadb8;
+      color: #9ca3af;
       cursor: pointer;
       user-select: none;
     }
@@ -580,9 +742,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #141417;
-      padding: 10px 12px;
-      border-radius: 6px;
+      background: rgba(20, 20, 23, 0.6);
+      padding: 10px 14px;
+      border-radius: 8px;
       border-left: 4px solid #9146ff;
       font-size: 13px;
       transition: opacity 0.3s, filter 0.3s;
@@ -606,17 +768,17 @@
       color: #00e6cb;
       font-weight: 700;
     }
-    .wp-item.eliminated .wp-amount { color: #888; }
+    .wp-item.eliminated .wp-amount { color: #71717a; }
 
     .wheel-custom-box {
       margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid #2d2d38;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       font-size: 12px;
-      color: #adadb8;
+      color: #9ca3af;
     }
     .wheel-custom-row {
       display: flex;
@@ -645,26 +807,27 @@
     }
 
     .record-panel {
-      background: #1e1e24;
-      border: 1px solid #2d2d38;
-      border-radius: 12px;
-      padding: 20px;
+      background: rgba(30, 30, 36, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
     }
 
     .record-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       padding-bottom: 10px;
-      border-bottom: 1px solid #2d2d38;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     }
     .record-header h3 {
       margin: 0;
-      font-size: 16px;
+      font-size: 15px;
       text-transform: uppercase;
       letter-spacing: 0.8px;
       display: flex;
@@ -687,14 +850,21 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #141417;
-      padding: 10px 14px;
-      border-radius: 8px;
+      background: rgba(20, 20, 23, 0.6);
+      padding: 12px 16px;
+      border-radius: 10px;
       border-left: 4px solid #9146ff;
       gap: 10px;
+      transition: all 0.2s;
+    }
+    .record-card:hover {
+      background: rgba(25, 25, 32, 0.85);
+      transform: translateX(2px);
     }
     .record-card.winner-card { border-left-color: #00e6cb; }
-    .record-card.winner-card.top-1 { border-left-color: #ffd700; background: linear-gradient(90deg, rgba(255,215,0,0.08) 0%, #141417 100%); }
+    .record-card.winner-card.top-1 { border-left-color: #ffd700; background: linear-gradient(90deg, rgba(255,215,0,0.12) 0%, rgba(20,20,23,0.6) 100%); box-shadow: 0 0 15px rgba(255,215,0,0.15); }
+    .record-card.winner-card.top-2 { border-left-color: #c0c0c0; background: linear-gradient(90deg, rgba(192,192,192,0.1) 0%, rgba(20,20,23,0.6) 100%); }
+    .record-card.winner-card.top-3 { border-left-color: #cd7f32; background: linear-gradient(90deg, rgba(205,127,50,0.1) 0%, rgba(20,20,23,0.6) 100%); }
     .record-card.debtor-card { border-left-color: #ff4444; }
 
     .rank-badge {
@@ -703,19 +873,19 @@
       min-width: 26px;
       height: 26px;
       border-radius: 6px;
-      background: #26262f;
-      color: #adadb8;
+      background: rgba(255,255,255,0.05);
+      color: #9ca3af;
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
-    .top-1 .rank-badge { background: #ffd700; color: #000; }
+    .top-1 .rank-badge { background: #ffd700; color: #000; box-shadow: 0 0 10px rgba(255,215,0,0.5); }
     .top-2 .rank-badge { background: #c0c0c0; color: #000; }
     .top-3 .rank-badge { background: #cd7f32; color: #000; }
 
     .win-badge {
-      background: rgba(0, 230, 203, 0.12);
-      border: 1px solid rgba(0, 230, 203, 0.35);
+      background: rgba(0, 230, 203, 0.1);
+      border: 1px solid rgba(0, 230, 203, 0.3);
       color: #00e6cb;
       font-weight: 800;
       font-size: 13px;
@@ -727,38 +897,38 @@
 
     .debt-note {
       font-size: 12px;
-      color: #ff8888;
+      color: #fca5a5;
       margin-top: 2px;
       word-break: break-word;
     }
     .debt-date {
       font-size: 11px;
-      color: #666;
+      color: #52525b;
     }
 
     .btn-forgive {
-      background: rgba(46, 204, 113, 0.15);
-      border: 1px solid #2ecc71;
+      background: rgba(46, 204, 113, 0.12);
+      border: 1px solid rgba(46, 204, 113, 0.4);
       color: #2ecc71;
       border-radius: 6px;
-      padding: 5px 10px;
+      padding: 6px 12px;
       font-size: 12px;
-      font-weight: bold;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.2s;
     }
     .btn-forgive:hover {
       background: #2ecc71;
-      color: #000;
+      color: #0b0b0e;
     }
 
     .empty-placeholder {
       text-align: center;
-      color: #666;
-      padding: 28px 12px;
+      color: #52525b;
+      padding: 24px 12px;
       font-size: 13px;
-      border: 1px dashed #2d2d38;
-      border-radius: 8px;
+      border: 1px dashed rgba(255,255,255,0.08);
+      border-radius: 10px;
     }
 
     #tabSettings {
@@ -768,24 +938,25 @@
     }
 
     .settings-panel {
-      background: #1e1e24;
-      border: 1px solid #2d2d38;
-      border-radius: 12px;
+      background: rgba(30, 30, 36, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
       padding: 24px;
       display: flex;
       flex-direction: column;
       gap: 20px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
     }
 
     .settings-section-title {
-      font-size: 14px;
-      font-weight: bold;
+      font-size: 13px;
+      font-weight: 800;
       text-transform: uppercase;
       color: #00e6cb;
       letter-spacing: 1px;
-      border-bottom: 1px solid #2d2d38;
-      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      padding-bottom: 8px;
       margin: 0;
     }
 
@@ -797,41 +968,46 @@
       gap: 12px;
     }
 
+    .settings-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     .settings-label {
-      color: #adadb8;
+      color: #9ca3af;
       display: flex;
       flex-direction: column;
       gap: 2px;
     }
     .settings-label small {
       font-size: 11px;
-      color: #666;
+      color: #52525b;
     }
 
     select, input[type="color"], input[type="range"] {
-      background: #141417;
-      border: 1px solid #383846;
+      background: rgba(18, 18, 20, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       color: #fff;
-      padding: 6px 10px;
-      border-radius: 6px;
+      padding: 8px 12px;
+      border-radius: 8px;
       font-size: 13px;
       outline: none;
+      font-family: 'Inter', sans-serif;
     }
 
     .btn-file-upload {
-      background: #2a2a35;
-      border: 1px solid #3f3f4e;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       color: #00e6cb;
-      padding: 6px 12px;
-      border-radius: 6px;
+      padding: 7px 14px;
+      border-radius: 8px;
       font-size: 12px;
-      font-weight: bold;
+      font-weight: 700;
       cursor: pointer;
+      transition: background 0.2s;
     }
-    .btn-file-upload:hover {
-      background: #383846;
-      border-color: #00e6cb;
-    }
+    .btn-file-upload:hover { background: rgba(255, 255, 255, 0.1); }
     .btn-reset-img {
       background: transparent;
       border: none;
@@ -846,13 +1022,92 @@
       gap: 8px;
     }
 
+    /* Модальное окно победы (Popup) + Canvas конфетти */
+    .winner-modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      animation: fadeInModal 0.2s ease-out;
+      overflow: hidden;
+    }
+    .winner-modal-overlay.active {
+      display: flex;
+    }
+    #confettiCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 2001;
+    }
+    @keyframes fadeInModal {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .winner-modal-card {
+      position: relative;
+      z-index: 2002;
+      background: #1e1e24;
+      border: 2px solid #00e6cb;
+      border-radius: 20px;
+      padding: 36px 48px;
+      text-align: center;
+      box-shadow: 0 0 50px rgba(0, 230, 203, 0.4), 0 20px 40px rgba(0,0,0,0.8);
+      max-width: 500px;
+      width: 90%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .winner-modal-title {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #9ca3af;
+      margin: 0;
+    }
+    .winner-modal-name {
+      font-size: 32px;
+      font-weight: 950;
+      color: #00e6cb;
+      margin: 0;
+      text-shadow: 0 0 15px rgba(0, 230, 203, 0.6);
+      word-break: break-word;
+    }
+    .winner-modal-btn {
+      margin-top: 10px;
+      background: #00e6cb;
+      color: #0b0b0e;
+      border: none;
+      padding: 12px 32px;
+      font-size: 15px;
+      font-weight: 900;
+      border-radius: 10px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .winner-modal-btn:hover { background: #00ffd8; }
+
     #toast {
       visibility: hidden;
       min-width: 250px;
       background-color: #9146ff;
       color: #fff;
       text-align: center;
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 12px 24px;
       position: fixed;
       z-index: 1000;
@@ -860,8 +1115,8 @@
       bottom: 30px;
       transform: translateX(-50%);
       font-size: 14px;
-      font-weight: bold;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
       opacity: 0;
       transition: opacity 0.3s, bottom 0.3s;
     }
@@ -872,7 +1127,7 @@
     }
 
     body.afk-mode {
-      background: radial-gradient(circle at center, #1b1b24 0%, #09090b 100%);
+      background: radial-gradient(circle at center, #181820 0%, #060608 100%);
       justify-content: center;
       overflow: hidden;
       cursor: pointer;
@@ -915,7 +1170,7 @@
       bottom: 40px;
       font-size: 22px;
       font-weight: 800;
-      color: #a1a1aa;
+      color: #71717a;
       text-transform: uppercase;
       letter-spacing: 6px;
       animation: afkPulse 2s infinite alternate;
@@ -935,6 +1190,16 @@
 
   <div id="toast"></div>
 
+  <!-- Модальное окно победы + Конфетти Canvas -->
+  <div class="winner-modal-overlay" id="winnerModal" onclick="closeWinnerModal()">
+    <canvas id="confettiCanvas"></canvas>
+    <div class="winner-modal-card" onclick="event.stopPropagation()">
+      <p class="winner-modal-title">🎉 Поздравляем победителя!</p>
+      <h2 class="winner-modal-name" id="modalWinnerName">Название лота</h2>
+      <button class="winner-modal-btn" onclick="closeWinnerModal()">Забрать лот</button>
+    </div>
+  </div>
+
   <canvas class="afk-canvas-bg" id="afkBgCanvas"></canvas>
 
   <div class="header-bar">
@@ -946,7 +1211,7 @@
         <button class="tab-btn" id="tabNavRecords" onclick="switchTab('records')">🏆 База (<span id="debtorsBadge">0</span>)</button>
         <button class="tab-btn" id="tabNavSettings" onclick="switchTab('settings')">Настройки</button>
       </div>
-      <button class="btn btn-secondary" style="background: #1e1e24; border: 1px solid #2d2d38; color: #00e6cb; font-size: 12px; padding: 8px 14px; flex: initial;" onclick="toggleAfkMode(true)">📺 AFK Заглушка (A)</button>
+      <button class="btn btn-secondary" style="background: rgba(30, 30, 36, 0.7); border: 1px solid rgba(255,255,255,0.07); color: #00e6cb; font-size: 12px; padding: 9px 14px; flex: initial;" onclick="toggleAfkMode(true)">📺 AFK Заглушка (A)</button>
     </div>
   </div>
 
@@ -960,7 +1225,7 @@
         <div class="timer-input-row">
           <input type="number" id="manualMinInput" placeholder="Мин" min="0">
           <input type="number" id="manualSecInput" placeholder="Сек" min="0" max="59">
-          <button class="btn btn-primary" style="flex: 1; padding: 8px;" onclick="setManualTimer()">Установить</button>
+          <button class="btn btn-primary" style="flex: 1; padding: 10px;" onclick="setManualTimer()">Установить</button>
         </div>
 
         <div class="btn-row">
@@ -972,6 +1237,27 @@
           <button class="btn btn-secondary" onclick="addSeconds(60)">+1 мин</button>
           <button class="btn btn-secondary" onclick="addSeconds(300)">+5 мин</button>
           <button class="btn btn-secondary" onclick="addSeconds(1740)">+29 мин</button>
+        </div>
+      </div>
+
+      <!-- Лента входящих донатов DonateX -->
+      <div class="inbox-panel">
+        <div class="inbox-header">
+          <div class="inbox-title-wrap">
+            <span class="status-dot" id="dxStatusDotInbox" title="Статус DonateX"></span>
+            <span>💸 Входящие донаты DonateX (<span id="inboxCount">0</span>)</span>
+          </div>
+          <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            <label class="checkbox-label" style="font-size: 12px; color: #9ca3af;">
+              <input type="checkbox" id="dxAutoAcceptInbox" onchange="toggleDxAutoAccept(this.checked)">
+              <span>Автоприем</span>
+            </label>
+            <button class="btn-sort" onclick="simulateTestDonation()">🧪 Тест доната</button>
+            <button class="btn-sort" onclick="switchTab('settings')">⚙ Настроить</button>
+          </div>
+        </div>
+        <div class="inbox-list" id="inboxList">
+          <div class="empty-placeholder" style="padding: 14px;">Ожидание донатов... Подключите DonateX в Настройках или нажмите «Тест доната».</div>
         </div>
       </div>
 
@@ -987,8 +1273,8 @@
           </div>
 
           <div style="display: flex; gap: 8px;">
-            <button class="btn-sort" style="color: #adadb8; border-color: #383846;" onclick="undoAction()">↩ Отменить (Ctrl+Z)</button>
-            <button class="btn-sort" style="color: #eb0400; border-color: #5c1818;" onclick="clearAllItems()">Очистить</button>
+            <button class="btn-sort" style="color: #9ca3af; border-color: rgba(255,255,255,0.08);" onclick="undoAction()">↩ Отменить (Ctrl+Z)</button>
+            <button class="btn-sort" style="color: #eb0400; border-color: rgba(235,4,0,0.3);" onclick="clearAllItems()">Очистить</button>
           </div>
         </div>
 
@@ -1039,7 +1325,7 @@
 
           <div style="display: flex; gap: 12px; align-items: center;">
             <button class="btn-spin" id="spinBtn" onclick="spin()">ЗАСКАМИТЬ (Space)</button>
-            <button class="btn-action" style="background:#26262f; border:1px solid #383846; color:#adadb8; padding:8px 14px; border-radius:6px; font-size:13px; font-weight:700; cursor:pointer;" onclick="switchTab('bidding')">← Назад к ставкам</button>
+            <button class="btn-action" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#9ca3af; padding:10px 16px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer;" onclick="switchTab('bidding')">← Назад к ставкам</button>
           </div>
 
           <div class="winner-banner" id="winner"></div>
@@ -1100,16 +1386,16 @@
         <div class="record-panel">
           <div class="record-header winners-title">
             <h3>🏆 Победители за всё время</h3>
-            <button class="btn-sort" style="color: #eb0400; border-color: #5c1818;" onclick="clearWinnersStats()">Сбросить</button>
+            <button class="btn-sort" style="color: #eb0400; border-color: rgba(235,4,0,0.3);" onclick="clearWinnersStats()">Сбросить</button>
           </div>
 
           <div class="input-group" style="margin-bottom: 12px;">
             <input type="text" id="winnerManualName" placeholder="Участник / Лот">
             <input type="number" id="winnerManualCount" placeholder="Побед" value="1" min="1" style="flex: 0.6;">
-            <button class="btn btn-primary" style="flex: 0.6; padding: 10px;" onclick="addManualWinner()">+ Добавить</button>
+            <button class="btn btn-primary" style="flex: 0.6; padding: 11px;" onclick="addManualWinner()">+ Добавить</button>
           </div>
 
-          <div style="margin-bottom: 12px; font-size: 12px; color: #adadb8; display: flex; justify-content: space-between; align-items: center;">
+          <div style="margin-bottom: 12px; font-size: 12px; color: #9ca3af; display: flex; justify-content: space-between; align-items: center;">
             <label class="checkbox-label">
               <input type="checkbox" id="autoRecordWinnerCheckbox" onchange="toggleAutoRecordWinner(this.checked)">
               <span>Автозапись победителей после прокрута</span>
@@ -1123,16 +1409,16 @@
         <div class="record-panel">
           <div class="record-header debtors-title">
             <h3>💀 Список должников (<span id="debtorsCountHeader">0</span>)</h3>
-            <button class="btn-sort" style="color: #eb0400; border-color: #5c1818;" onclick="clearDebtorsList()">Очистить</button>
+            <button class="btn-sort" style="color: #eb0400; border-color: rgba(235,4,0,0.3);" onclick="clearDebtorsList()">Очистить</button>
           </div>
 
           <div class="input-group" style="margin-bottom: 12px;">
             <input type="text" id="debtorNameInput" placeholder="Ник должника" style="flex: 1.1;">
             <input type="text" id="debtorNoteInput" placeholder="Что должен (сумма / условие)" style="flex: 1.5;">
-            <button class="btn btn-primary" style="flex: 0.7; background: #e74c3c; padding: 10px;" onclick="addDebtor()">Записать</button>
+            <button class="btn btn-primary" style="flex: 0.7; background: #e74c3c; padding: 11px;" onclick="addDebtor()">Записать</button>
           </div>
 
-          <div style="margin-bottom: 12px; font-size: 12px; color: #777;">
+          <div style="margin-bottom: 12px; font-size: 12px; color: #52525b;">
             Записывайте сюда тех, кто задолжал донат, косплей, челлендж или ставку.
           </div>
 
@@ -1145,6 +1431,47 @@
     <!-- 4. ВКЛАДКА: НАСТРОЙКИ -->
     <div id="tabSettings">
       <div class="settings-panel">
+
+        <h4 class="settings-section-title">Интеграция DonateX (WebSocket)</h4>
+
+        <div class="settings-row">
+          <div class="settings-label">
+            <span>Статус подключения</span>
+            <small id="dxStatusText">Отключено</small>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="status-dot" id="dxStatusDotSettings"></span>
+            <button class="btn btn-primary" id="dxConnectBtn" style="flex:initial; padding: 8px 18px;" onclick="toggleDonateXConnection()">Подключить</button>
+          </div>
+        </div>
+
+        <div class="settings-col">
+          <div class="settings-label">
+            <span>Токен DonateX (Access Token / Widget Token)</span>
+            <small>Хранится локально только в вашем браузере</small>
+          </div>
+          <input type="password" id="dxTokenInput" placeholder="Вставьте токен DonateX..." oninput="saveDxSettings()">
+        </div>
+
+        <div class="settings-col">
+          <div class="settings-label">
+            <span>WebSocket URL</span>
+            <small>Адрес хаба DonateX (если используете другой эндпоинт — можно изменить)</small>
+          </div>
+          <input type="text" id="dxWsUrlInput" placeholder="wss://donatex.gg/api/public-donations-hub" oninput="saveDxSettings()">
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-label">
+            <span>Автоприем донатов сразу в аукцион</span>
+            <small>Без ручного подтверждения в ленте входящих</small>
+          </div>
+          <label class="checkbox-label">
+            <input type="checkbox" id="dxAutoAcceptSettings" onchange="toggleDxAutoAccept(this.checked)">
+            <span>Включить</span>
+          </label>
+        </div>
+
         <h4 class="settings-section-title">Визуал колеса (по умолчанию всё выключено)</h4>
 
         <div class="settings-row">
@@ -1290,6 +1617,9 @@
     const STORAGE_KEY_WINNERS_STATS = "pointauc_clone_winners_stats";
     const STORAGE_KEY_DEBTORS = "pointauc_clone_debtors";
     const STORAGE_KEY_AUTO_RECORD_WINNER = "pointauc_clone_auto_record_winner";
+    const STORAGE_KEY_DX_TOKEN = "pointauc_clone_dx_token";
+    const STORAGE_KEY_DX_WS_URL = "pointauc_clone_dx_ws_url";
+    const STORAGE_KEY_DX_AUTO_ACCEPT = "pointauc_clone_dx_auto_accept";
 
     let currentMode = localStorage.getItem(STORAGE_KEY_MODE) || 'classic';
     let currentTab = localStorage.getItem(STORAGE_KEY_TAB) || 'bidding';
@@ -1312,6 +1642,13 @@
 
     let autoRecordWinner = localStorage.getItem(STORAGE_KEY_AUTO_RECORD_WINNER) !== 'false';
 
+    // Настройки DonateX
+    let dxToken = localStorage.getItem(STORAGE_KEY_DX_TOKEN) || '';
+    let dxWsUrl = localStorage.getItem(STORAGE_KEY_DX_WS_URL) || 'wss://donatex.gg/api/public-donations-hub';
+    let dxAutoAccept = localStorage.getItem(STORAGE_KEY_DX_AUTO_ACCEPT) === 'true';
+    let dxSocket = null;
+    let incomingDonations = [];
+
     let winnersStats = [];
     try {
       const savedWinners = localStorage.getItem(STORAGE_KEY_WINNERS_STATS);
@@ -1327,12 +1664,332 @@
     let historyStack = [];
     let toastTimeout;
 
+    // --- ЛОГИКА DONATEX (WebSocket + Inbox) ---
+    function saveDxSettings() {
+      dxToken = document.getElementById("dxTokenInput").value.trim();
+      dxWsUrl = document.getElementById("dxWsUrlInput").value.trim() || 'wss://donatex.gg/api/public-donations-hub';
+      localStorage.setItem(STORAGE_KEY_DX_TOKEN, dxToken);
+      localStorage.setItem(STORAGE_KEY_DX_WS_URL, dxWsUrl);
+    }
+
+    function toggleDxAutoAccept(checked) {
+      dxAutoAccept = checked;
+      localStorage.setItem(STORAGE_KEY_DX_AUTO_ACCEPT, checked ? 'true' : 'false');
+      document.getElementById("dxAutoAcceptInbox").checked = checked;
+      document.getElementById("dxAutoAcceptSettings").checked = checked;
+    }
+
+    function setDxStatus(state, text) {
+      const dot1 = document.getElementById("dxStatusDotInbox");
+      const dot2 = document.getElementById("dxStatusDotSettings");
+      const txt = document.getElementById("dxStatusText");
+      const btn = document.getElementById("dxConnectBtn");
+
+      [dot1, dot2].forEach(d => {
+        if (!d) return;
+        d.className = "status-dot" + (state === 'connected' ? ' connected' : state === 'connecting' ? ' connecting' : '');
+      });
+      if (txt) txt.textContent = text;
+      if (btn) btn.textContent = (state === 'connected' || state === 'connecting') ? 'Отключить' : 'Подключить';
+    }
+
+    function toggleDonateXConnection() {
+      if (dxSocket && (dxSocket.readyState === WebSocket.OPEN || dxSocket.readyState === WebSocket.CONNECTING)) {
+        dxSocket.close();
+        dxSocket = null;
+        setDxStatus('disconnected', 'Отключено вручную');
+        showToast("DonateX отключен");
+        return;
+      }
+
+      saveDxSettings();
+      if (!dxToken) {
+        alert("Сначала вставьте токен DonateX в поле выше!");
+        return;
+      }
+
+      setDxStatus('connecting', 'Подключение...');
+      const sep = dxWsUrl.includes('?') ? '&' : '?';
+      const fullUrl = `${dxWsUrl}${sep}access_token=${encodeURIComponent(dxToken)}`;
+
+      try {
+        dxSocket = new WebSocket(fullUrl);
+      } catch (err) {
+        setDxStatus('disconnected', 'Ошибка URL WebSocket');
+        showToast("Некорректный WebSocket URL");
+        return;
+      }
+
+      dxSocket.onopen = () => {
+        setDxStatus('connected', 'Подключено к DonateX');
+        showToast("DonateX успешно подключен!");
+        // Отправляем стандартный SignalR handshake на случай, если хаб работает на SignalR
+        try {
+          dxSocket.send(JSON.stringify({ protocol: "json", version: 1 }) + "\x1e");
+        } catch (e) {}
+      };
+
+      dxSocket.onmessage = (event) => {
+        parseDonateXMessage(event.data);
+      };
+
+      dxSocket.onerror = () => {
+        setDxStatus('disconnected', 'Ошибка подключения (проверьте токен/URL)');
+      };
+
+      dxSocket.onclose = () => {
+        if (dxSocket) {
+          setDxStatus('disconnected', 'Соединение закрыто');
+          dxSocket = null;
+        }
+      };
+    }
+
+    function parseDonateXMessage(rawData) {
+      if (typeof rawData !== 'string') return;
+      // Разбиваем по разделителю SignalR (\x1e), если пришло несколько фреймов
+      const chunks = rawData.split('\x1e').filter(c => c.trim().length > 0);
+
+      chunks.forEach(chunk => {
+        let str = chunk.trim();
+        // Поддержка Socket.IO формата (42["event", {...}])
+        if (str.startsWith('42[')) {
+          str = str.slice(2);
+        }
+        try {
+          let parsed = JSON.parse(str);
+          let payload = null;
+
+          if (Array.isArray(parsed) && parsed.length >= 2 && typeof parsed[1] === 'object') {
+            payload = parsed[1];
+          } else if (parsed && parsed.arguments && Array.isArray(parsed.arguments) && parsed.arguments[0]) {
+            payload = parsed.arguments[0];
+          } else if (parsed && typeof parsed === 'object') {
+            payload = parsed.data || parsed.donation || parsed;
+          }
+
+          if (!payload || typeof payload !== 'object') return;
+
+          const amount = parseFloat(payload.amount ?? payload.amountInRub ?? payload.sum ?? payload.value);
+          if (isNaN(amount) || amount <= 0) return;
+
+          const username = String(payload.username ?? payload.name ?? payload.sender ?? payload.donor ?? 'Аноним').trim();
+          const message = String(payload.message ?? payload.text ?? payload.comment ?? '').trim();
+
+          handleIncomingDonation({ username, amount, message });
+        } catch (e) {
+          // Игнорируем системные пинги и пустые handshake-ответы
+        }
+      });
+    }
+
+    function handleIncomingDonation({ username, amount, message }) {
+      const donation = {
+        id: Date.now() + Math.floor(Math.random() * 10000),
+        username: username || 'Аноним',
+        amount: Math.round(amount),
+        message: message || ''
+      };
+
+      if (dxAutoAccept) {
+        addLotFromDonation(donation);
+        showToast(`💸 Автоприем: ${donation.message || donation.username} (+${donation.amount})`);
+      } else {
+        incomingDonations.unshift(donation);
+        renderInbox();
+        showToast(`💸 Новый донат от ${donation.username}: ${donation.amount}`);
+      }
+    }
+
+    function addLotFromDonation(donation) {
+      const lotName = (donation.message && donation.message.trim().length > 0)
+        ? donation.message.trim()
+        : donation.username;
+      const amount = Number(donation.amount);
+      if (!lotName || isNaN(amount) || amount <= 0) return;
+
+      pushToHistory();
+      const normName = lotName.toLowerCase();
+
+      if (forceSeparateEnabled) {
+        items.push({ id: Date.now() + Math.floor(Math.random() * 10000), name: lotName, amount, eliminated: false });
+      } else {
+        let matchedItem = null;
+        if (smartMergeEnabled) {
+          matchedItem = items.find(i => {
+            const iname = i.name.toLowerCase();
+            return iname === normName || iname.includes(normName) || normName.includes(iname);
+          });
+        } else {
+          matchedItem = items.find(i => i.name.toLowerCase() === normName);
+        }
+
+        if (matchedItem) {
+          matchedItem.amount += amount;
+          matchedItem.eliminated = false;
+        } else {
+          items.push({ id: Date.now() + Math.floor(Math.random() * 10000), name: lotName, amount, eliminated: false });
+        }
+      }
+
+      saveItems();
+      renderList();
+      if (currentTab === 'wheel' || document.body.classList.contains('afk-mode')) {
+        renderWheelSidebar();
+        drawWheel(currentAngleOffset);
+      }
+    }
+
+    function acceptDonation(id) {
+      const target = incomingDonations.find(d => d.id === id);
+      if (!target) return;
+      addLotFromDonation(target);
+      incomingDonations = incomingDonations.filter(d => d.id !== id);
+      renderInbox();
+      showToast(`Лот "${target.message || target.username}" добавлен в аукцион`);
+    }
+
+    function dismissDonation(id) {
+      incomingDonations = incomingDonations.filter(d => d.id !== id);
+      renderInbox();
+    }
+
+    function renderInbox() {
+      const listEl = document.getElementById("inboxList");
+      const countEl = document.getElementById("inboxCount");
+      if (countEl) countEl.textContent = incomingDonations.length;
+      if (!listEl) return;
+
+      if (incomingDonations.length === 0) {
+        listEl.innerHTML = `<div class="empty-placeholder" style="padding: 14px;">Ожидание донатов... Подключите DonateX в Настройках или нажмите «Тест доната».</div>`;
+        return;
+      }
+
+      listEl.innerHTML = "";
+      incomingDonations.forEach(d => {
+        const card = document.createElement("div");
+        card.className = "inbox-card";
+        card.innerHTML = `
+          <div class="inbox-info">
+            <span class="inbox-meta"><strong>${d.amount}</strong> от ${d.username}</span>
+            <span class="inbox-msg">${d.message || '(без сообщения — добавится ник)'}</span>
+          </div>
+          <div class="item-controls">
+            <button class="btn-accept-donate" onclick="acceptDonation(${d.id})">+ В аукцион</button>
+            <button class="btn-del" onclick="dismissDonation(${d.id})" title="Скрыть">&times;</button>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function simulateTestDonation() {
+      const samples = [
+        { username: "Каспер", amount: 500, message: "Ведьмак 3" },
+        { username: "Колянчик", amount: 1000, message: "Фильм на вечер" },
+        { username: "Аноним", amount: 250, message: "Челлендж без микрофона" },
+        { username: "Попович", amount: 1500, message: "Киберпанк 2077" }
+      ];
+      const pick = samples[Math.floor(Math.random() * samples.length)];
+      handleIncomingDonation(pick);
+    }
+
+    // Салют из конфетти на Canvas
+    const confettiCanvas = document.getElementById("confettiCanvas");
+    const confettiCtx = confettiCanvas.getContext("2d");
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function launchConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+      confettiParticles = [];
+
+      const colors = ['#00e6cb', '#9146ff', '#ffd700', '#ff3344', '#3498db', '#2ecc71', '#ff7700'];
+      const count = 130;
+
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.random() * Math.PI * 2);
+        const speed = 5 + Math.random() * 14;
+        confettiParticles.push({
+          x: confettiCanvas.width / 2 + (Math.random() - 0.5) * 120,
+          y: confettiCanvas.height / 2 - 40,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 6,
+          size: 6 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.25,
+          gravity: 0.28 + Math.random() * 0.12,
+          drag: 0.985,
+          opacity: 1
+        });
+      }
+
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+
+      function renderConfetti() {
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        let aliveCount = 0;
+
+        confettiParticles.forEach(p => {
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rotation += p.vRot;
+
+          if (p.y > confettiCanvas.height - 40) {
+            p.opacity -= 0.03;
+          }
+
+          if (p.opacity > 0 && p.y < confettiCanvas.height + 60) {
+            aliveCount++;
+            confettiCtx.save();
+            confettiCtx.globalAlpha = Math.max(0, p.opacity);
+            confettiCtx.translate(p.x, p.y);
+            confettiCtx.rotate(p.rotation);
+            confettiCtx.fillStyle = p.color;
+            confettiCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+            confettiCtx.restore();
+          }
+        });
+
+        if (aliveCount > 0 && document.getElementById("winnerModal").classList.contains("active")) {
+          confettiAnimId = requestAnimationFrame(renderConfetti);
+        } else {
+          confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        }
+      }
+
+      renderConfetti();
+    }
+
+    function stopConfetti() {
+      if (confettiAnimId) {
+        cancelAnimationFrame(confettiAnimId);
+        confettiAnimId = null;
+      }
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    }
+
     function showToast(msg) {
       const toast = document.getElementById("toast");
       toast.textContent = msg;
       toast.className = "show";
       clearTimeout(toastTimeout);
       toastTimeout = setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 2500);
+    }
+
+    function showWinnerModal(name) {
+      document.getElementById("modalWinnerName").textContent = name;
+      document.getElementById("winnerModal").classList.add("active");
+      launchConfetti();
+    }
+
+    function closeWinnerModal() {
+      document.getElementById("winnerModal").classList.remove("active");
+      stopConfetti();
     }
 
     function pushToHistory() {
@@ -1730,6 +2387,7 @@
         drawWheel(currentAngleOffset);
       } else if (tab === 'bidding') {
         renderList();
+        renderInbox();
       } else if (tab === 'records') {
         renderWinnersStats();
         renderDebtors();
@@ -2482,8 +3140,10 @@
       if (isSpinning || active.length === 0) return;
 
       if (currentMode === 'drop' && active.length === 1) {
+        const winnerName = active[0].name;
         document.getElementById("winner").className = "winner-banner";
-        document.getElementById("winner").textContent = `🏆 Единственный победитель: ${active[0].name}!`;
+        document.getElementById("winner").textContent = `🏆 Единственный победитель: ${winnerName}!`;
+        showWinnerModal(winnerName);
         return;
       }
 
@@ -2545,6 +3205,7 @@
           if (currentMode === 'classic') {
             banner.textContent = `🎉 Победил: ${selectedItem.name}!`;
             playWinSound();
+            showWinnerModal(selectedItem.name);
             if (autoRecordWinner) {
               recordWinnerStat(selectedItem.name, 1);
             }
@@ -2563,6 +3224,7 @@
                 banner.classList.remove("eliminated");
                 banner.textContent = `🏆 Финальный победитель: ${remaining[0].name}!`;
                 playWinSound();
+                showWinnerModal(remaining[0].name);
                 if (autoRecordWinner) {
                   recordWinnerStat(remaining[0].name, 1);
                 }
@@ -2588,6 +3250,14 @@
         return;
       }
 
+      if (e.code === 'Escape') {
+        closeWinnerModal();
+        if (document.body.classList.contains('afk-mode')) {
+          toggleAfkMode(false);
+        }
+        return;
+      }
+
       if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') {
         return; 
       }
@@ -2595,6 +3265,7 @@
       if (e.code === 'Space') {
         e.preventDefault();
         if (!isSpinning && getActiveItems().length > 0) {
+          closeWinnerModal();
           if (currentTab !== 'wheel' && !document.body.classList.contains('afk-mode')) {
             switchTab('wheel');
           }
@@ -2607,10 +3278,6 @@
         e.preventDefault();
         const isAfk = document.body.classList.contains('afk-mode');
         toggleAfkMode(!isAfk);
-      } else if (e.code === 'Escape') {
-        if (document.body.classList.contains('afk-mode')) {
-          toggleAfkMode(false);
-        }
       }
     });
 
@@ -2626,6 +3293,12 @@
     document.getElementById("pointerColorInput").value = pointerColor;
     document.getElementById("borderWidthInput").value = sectorBorderWidth;
     document.getElementById("hubSizeInput").value = hubSize;
+
+    // Инициализация полей DonateX
+    document.getElementById("dxTokenInput").value = dxToken;
+    document.getElementById("dxWsUrlInput").value = dxWsUrl;
+    document.getElementById("dxAutoAcceptInbox").checked = dxAutoAccept;
+    document.getElementById("dxAutoAcceptSettings").checked = dxAutoAccept;
     
     changeSpinDuration(spinDuration);
     
@@ -2636,6 +3309,7 @@
     applyAudioButtons();
     updateDebtorsBadge();
     updateTotalBankUI();
+    renderInbox();
 
     setSortMode(sortMode);
     setMode(currentMode);
