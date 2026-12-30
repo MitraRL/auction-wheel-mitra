@@ -35,7 +35,48 @@
       background: rgba(145, 70, 255, 0.5);
     }
 
+    /* Боковая декоративная картинка (по умолчанию на всю левую сторону) */
+    .side-decor-container {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      height: 100vh;
+      z-index: 1;
+      pointer-events: none;
+      display: none;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 12px;
+      transition: opacity 0.25s ease;
+    }
+    .side-decor-container.active {
+      display: flex;
+    }
+    .side-decor-container.pos-right {
+      left: auto;
+      right: 0;
+      justify-content: flex-end;
+    }
+    .side-decor-container img {
+      width: 100%;
+      height: 100%;
+      max-height: 98vh;
+      object-fit: contain;
+      object-position: left center;
+      display: block;
+      user-select: none;
+    }
+    .side-decor-container.pos-right img {
+      object-position: right center;
+    }
+    .side-decor-container.blend-screen img {
+      mix-blend-mode: lighten;
+    }
+
     .header-bar {
+      position: relative;
+      z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -91,6 +132,8 @@
     }
 
     .main-container {
+      position: relative;
+      z-index: 2;
       width: 100%;
       max-width: 1080px;
       display: flex;
@@ -1173,6 +1216,7 @@
     body.afk-mode .wheel-sidebar,
     body.afk-mode .btn-spin,
     body.afk-mode .winner-banner,
+    body.afk-mode .side-decor-container,
     body.afk-mode button[onclick*="switchTab"] {
       display: none !important;
     }
@@ -1222,6 +1266,11 @@
 <body onclick="checkExitAfk(event)">
 
   <div id="toast"></div>
+
+  <!-- Боковая декоративная картинка -->
+  <div class="side-decor-container" id="sideDecorContainer">
+    <img id="sideDecorImg" src="" alt="decor">
+  </div>
 
   <!-- Модальное окно победы + Конфетти Canvas -->
   <div class="winner-modal-overlay" id="winnerModal" onclick="closeWinnerModal()">
@@ -1471,6 +1520,57 @@
     <div id="tabSettings">
       <div class="settings-panel">
 
+        <h4 class="settings-section-title">Боковая картинка (Декор / Персонаж)</h4>
+
+        <div class="settings-row">
+          <div class="settings-label">
+            <span>Загрузить картинку / GIF</span>
+            <small>Заполняет пустую левую сторону на всю высоту экрана</small>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input type="file" id="sideDecorFileInput" accept="image/*" style="display: none;" onchange="handleSideDecorUpload(event)">
+            <button class="btn-file-upload" onclick="document.getElementById('sideDecorFileInput').click()">Выбрать файл</button>
+            <button class="btn-reset-img" id="resetSideDecorBtn" onclick="resetSideDecor()" style="display:none;">Удалить</button>
+          </div>
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-label">
+            <span>Сторона экрана</span>
+          </div>
+          <select id="sideDecorPosSelect" onchange="changeSideDecorPos(this.value)">
+            <option value="left">Слева (на всю высоту)</option>
+            <option value="right">Справа (на всю высоту)</option>
+          </select>
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-label">
+            <span>Ширина области картинки</span>
+            <small id="sideDecorSizeLabel">440 px</small>
+          </div>
+          <input type="range" id="sideDecorSizeInput" min="180" max="800" value="440" oninput="changeSideDecorSize(this.value)">
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-label">
+            <span>Прозрачность картинки</span>
+            <small id="sideDecorOpacityLabel">100%</small>
+          </div>
+          <input type="range" id="sideDecorOpacityInput" min="15" max="100" value="100" oninput="changeSideDecorOpacity(this.value)">
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-label">
+            <span>Убрать черный фон (Screen)</span>
+            <small>Делает черный фон картинки прозрачным на темной теме</small>
+          </div>
+          <label class="checkbox-label">
+            <input type="checkbox" id="sideDecorBlendCheckbox" onchange="toggleSideDecorBlend(this.checked)">
+            <span>Включить</span>
+          </label>
+        </div>
+
         <h4 class="settings-section-title">Правила слотов и автослоты (0 = выключено)</h4>
 
         <div class="settings-row">
@@ -1704,6 +1804,11 @@
     const STORAGE_KEY_RULE_MIN = "pointauc_clone_rule_min_price";
     const STORAGE_KEY_RULE_MAX = "pointauc_clone_rule_max_price";
     const STORAGE_KEY_RULE_MAX_SLOTS = "pointauc_clone_rule_max_slots";
+    const STORAGE_KEY_SIDE_DECOR = "pointauc_clone_right_decor_media";
+    const STORAGE_KEY_SIDE_DECOR_POS = "pointauc_clone_side_decor_pos";
+    const STORAGE_KEY_SIDE_DECOR_SIZE = "pointauc_clone_right_decor_size";
+    const STORAGE_KEY_SIDE_DECOR_OPACITY = "pointauc_clone_right_decor_opacity";
+    const STORAGE_KEY_SIDE_DECOR_BLEND = "pointauc_clone_right_decor_blend";
 
     let currentMode = localStorage.getItem(STORAGE_KEY_MODE) || 'classic';
     let currentTab = localStorage.getItem(STORAGE_KEY_TAB) || 'bidding';
@@ -1725,6 +1830,13 @@
     let customWinBase64 = localStorage.getItem(STORAGE_KEY_CUSTOM_WIN) || '';
 
     let autoRecordWinner = localStorage.getItem(STORAGE_KEY_AUTO_RECORD_WINNER) !== 'false';
+
+    // Настройки боковой картинки (по умолчанию слева на всю высоту)
+    let sideDecorMedia = localStorage.getItem(STORAGE_KEY_SIDE_DECOR) || '';
+    let sideDecorPos = localStorage.getItem(STORAGE_KEY_SIDE_DECOR_POS) || 'left';
+    let sideDecorSize = parseInt(localStorage.getItem(STORAGE_KEY_SIDE_DECOR_SIZE)) || 440;
+    let sideDecorOpacity = parseInt(localStorage.getItem(STORAGE_KEY_SIDE_DECOR_OPACITY)) || 100;
+    let sideDecorBlend = localStorage.getItem(STORAGE_KEY_SIDE_DECOR_BLEND) !== 'false';
 
     // Правила слотов и автослоты
     let ruleFixedPrice = parseInt(localStorage.getItem(STORAGE_KEY_RULE_FIXED)) || 0;
@@ -1753,6 +1865,79 @@
 
     let historyStack = [];
     let toastTimeout;
+
+    // --- БОКОВАЯ КАРТИНКА (ДЕКОР) ---
+    function handleSideDecorUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        sideDecorMedia = e.target.result;
+        try {
+          localStorage.setItem(STORAGE_KEY_SIDE_DECOR, sideDecorMedia);
+        } catch(err) {
+          alert("Файл слишком большой для сохранения в браузере (лимит localStorage ~5 МБ)!");
+        }
+        applySideDecor();
+        showToast("Боковая картинка установлена!");
+      };
+      reader.readAsDataURL(file);
+      event.target.value = "";
+    }
+
+    function resetSideDecor() {
+      sideDecorMedia = '';
+      localStorage.removeItem(STORAGE_KEY_SIDE_DECOR);
+      applySideDecor();
+      showToast("Боковая картинка удалена");
+    }
+
+    function changeSideDecorPos(pos) {
+      sideDecorPos = pos === 'right' ? 'right' : 'left';
+      localStorage.setItem(STORAGE_KEY_SIDE_DECOR_POS, sideDecorPos);
+      applySideDecor();
+    }
+
+    function changeSideDecorSize(val) {
+      sideDecorSize = parseInt(val) || 440;
+      localStorage.setItem(STORAGE_KEY_SIDE_DECOR_SIZE, sideDecorSize);
+      document.getElementById("sideDecorSizeLabel").textContent = `${sideDecorSize} px`;
+      applySideDecor();
+    }
+
+    function changeSideDecorOpacity(val) {
+      sideDecorOpacity = parseInt(val) || 100;
+      localStorage.setItem(STORAGE_KEY_SIDE_DECOR_OPACITY, sideDecorOpacity);
+      document.getElementById("sideDecorOpacityLabel").textContent = `${sideDecorOpacity}%`;
+      applySideDecor();
+    }
+
+    function toggleSideDecorBlend(checked) {
+      sideDecorBlend = checked;
+      localStorage.setItem(STORAGE_KEY_SIDE_DECOR_BLEND, checked ? 'true' : 'false');
+      applySideDecor();
+    }
+
+    function applySideDecor() {
+      const container = document.getElementById("sideDecorContainer");
+      const img = document.getElementById("sideDecorImg");
+      const resetBtn = document.getElementById("resetSideDecorBtn");
+
+      if (sideDecorMedia) {
+        img.src = sideDecorMedia;
+        container.style.width = `${sideDecorSize}px`;
+        container.style.opacity = sideDecorOpacity / 100;
+        container.classList.add("active");
+        container.classList.toggle("pos-right", sideDecorPos === 'right');
+        container.classList.toggle("blend-screen", sideDecorBlend);
+        if (resetBtn) resetBtn.style.display = "inline-block";
+      } else {
+        img.src = "";
+        container.classList.remove("active");
+        if (resetBtn) resetBtn.style.display = "none";
+      }
+    }
 
     // --- ПРАВИЛА СЛОТОВ И АВТОСЛОТЫ ---
     function saveSlotRules() {
@@ -1802,17 +1987,14 @@
       }
     }
 
-    // Единая функция добавления/разбивки слотов с проверкой всех правил
     function processNewEntry(name, amount, qty = 1, allowConfirmMerge = true) {
       if (!name || isNaN(amount) || amount <= 0 || qty < 1) return false;
 
-      // 1. Проверка минимальной цены слота
       if (ruleMinPrice > 0 && amount < ruleMinPrice) {
         showToast(`⚠️ Ставка ниже минимума (${ruleMinPrice})`);
         return false;
       }
 
-      // 2. Режим фиксированной цены слота (Автослоты)
       if (ruleFixedPrice > 0) {
         if (amount < ruleFixedPrice) {
           showToast(`⚠️ Цена одного слота строго ${ruleFixedPrice}`);
@@ -1852,13 +2034,11 @@
         return true;
       }
 
-      // 3. Проверка максимальной суммы одного слота
       if (ruleMaxPrice > 0 && amount > ruleMaxPrice) {
         showToast(`⚠️ Превышена макс. сумма слота (${ruleMaxPrice})`);
         return false;
       }
 
-      // 4. Обычное добавление (раздельные слоты или слияние)
       const normName = name.toLowerCase();
 
       if (qty > 1 || forceSeparateEnabled) {
@@ -2056,7 +2236,6 @@
       if (dxAutoAccept) {
         const accepted = addLotFromDonation(donation);
         if (!accepted) {
-          // Если не прошло по правилам — сохраняем в Inbox, чтобы донат не потерялся
           incomingDonations.unshift(donation);
           renderInbox();
         }
@@ -3500,6 +3679,15 @@
     document.getElementById("pointerColorInput").value = pointerColor;
     document.getElementById("borderWidthInput").value = sectorBorderWidth;
     document.getElementById("hubSizeInput").value = hubSize;
+
+    // Инициализация боковой картинки
+    document.getElementById("sideDecorPosSelect").value = sideDecorPos;
+    document.getElementById("sideDecorSizeInput").value = sideDecorSize;
+    document.getElementById("sideDecorSizeLabel").textContent = `${sideDecorSize} px`;
+    document.getElementById("sideDecorOpacityInput").value = sideDecorOpacity;
+    document.getElementById("sideDecorOpacityLabel").textContent = `${sideDecorOpacity}%`;
+    document.getElementById("sideDecorBlendCheckbox").checked = sideDecorBlend;
+    applySideDecor();
 
     // Инициализация правил слотов
     document.getElementById("ruleFixedPriceInput").value = ruleFixedPrice;
